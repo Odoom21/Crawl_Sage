@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+httpx
+playwright
+adblockparser
+beautifulsoup4
+lxml
+google-genai==3.9.0

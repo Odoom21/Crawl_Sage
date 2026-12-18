@@ -1,0 +1,428 @@
+[
+  {
+    "id": "Sec17_PrivacyOfIndividual",
+    "section": "Section 17",
+    "statutory_heading": "Privacy of the individual",
+    "title": "Section 17: Privacy of the Individual (Core Principles)",
+    "description": "A person who processes personal data must take into account the privacy of the individual by applying accountability, lawfulness, purpose specification, compatibility, quality of information, openness, security safeguards, and data subject participation.",
+    "assessment_scope": "partial_automated_needs_review",
+    "requires_human_review_cap": true,
+    "non_assessable": false,
+    "limitations": [
+      "Section 17 is an overarching principle-based obligation; automated scans can only observe outward governance and contact disclosures, not internal accountability."
+    ],
+    "checks": [
+      {
+        "check_id": "sec17_governance_notice",
+        "type": "notice_disclosures",
+        "config": {
+          "topic": "governance_accountability",
+          "require_policy": true,
+          "min_group_matches": 2,
+          "groups": [
+            ["data protection", "privacy policy", "privacy notice", "act 843", "personal data"],
+            ["data controller", "data protection officer", "dpo", "contact us", "inquiries", "enquiries"],
+            ["accountability", "lawfulness", "transparency", "openness", "principles"]
+          ]
+        },
+        "recommendation": "Publish clear controller identity, data protection contact details, and governance principles in an accessible privacy notice."
+      }
+    ]
+  },
+  {
+    "id": "Sec18_ProcessingOfPersonalData",
+    "section": "Section 18",
+    "statutory_heading": "Processing of personal data",
+    "title": "Section 18: Lawful, Reasonable, and Non-Infringing Processing",
+    "description": "Personal data must be processed without infringing the privacy rights of the data subject, in a lawful and reasonable manner, including compliance with foreign rules where foreign data is processed in Ghana.",
+    "assessment_scope": "partial_automated_needs_review",
+    "requires_human_review_cap": true,
+    "non_assessable": false,
+    "limitations": [
+      "Lawfulness, reasonableness, and cross-border legal compliance under Section 18 require legal review and cannot be determined automatically."
+    ],
+    "checks": [
+      {
+        "check_id": "sec18_lawful_and_transfer_notice",
+        "type": "notice_disclosures",
+        "config": {
+          "topic": "lawful_basis_and_transfers",
+          "require_policy": true,
+          "min_group_matches": 1,
+          "groups": [
+            ["legal basis", "lawful basis", "legitimate interest", "contractual", "legal obligation", "consent"],
+            ["cross-border", "international transfer", "outside ghana", "third country", "transfer personal data"]
+          ]
+        },
+        "recommendation": "Document the lawful grounds for processing and any cross-border data transfer safeguards in your privacy notice."
+      }
+    ]
+  },
+  {
+    "id": "Sec19_Minimality",
+    "section": "Section 19",
+    "statutory_heading": "Minimality",
+    "title": "Section 19: Minimality of Personal Data",
+    "description": "Personal data may only be processed if, given the purpose for which it is processed, it is adequate, relevant, and not excessive.",
+    "assessment_scope": "partial_automated_needs_review",
+    "requires_human_review_cap": true,
+    "non_assessable": false,
+    "limitations": [
+      "Visible HTML form fields and policy prose cannot establish whether collected fields are adequate, relevant, or excessive for an organisation's underlying business purpose."
+    ],
+    "checks": [
+      {
+        "check_id": "sec19_form_minimality",
+        "type": "form_minimality",
+        "config": {},
+        "recommendation": "Review visible data collection forms to confirm each requested field is necessary for the stated purpose."
+      },
+      {
+        "check_id": "sec19_minimality_notice",
+        "type": "notice_disclosures",
+        "config": {
+          "topic": "minimality",
+          "require_policy": true,
+          "min_group_matches": 1,
+          "groups": [
+            ["data minimisation", "data minimization", "only necessary", "only the information necessary", "adequate and relevant", "not excessive", "limit collection"]
+          ]
+        },
+        "recommendation": "State your data minimisation practices clearly in your privacy notice."
+      }
+    ]
+  },
+  {
+    "id": "Sec20_ConsentJustificationObjection",
+    "section": "Section 20",
+    "statutory_heading": "Consent, justification and objection",
+    "title": "Section 20: Consent, Justification, and Right to Object",
+    "description": "Personal data shall not be processed without prior consent unless a statutory justification applies (such as contract, legal obligation, or legitimate interest), and data subjects retain the right to object.",
+    "assessment_scope": "automated_observable",
+    "requires_human_review_cap": false,
+    "non_assessable": false,
+    "limitations": [
+      "EasyPrivacy filter matches indicate known tracking endpoints but do not prove unlawful processing; Section 20 permits non-consent justifications that automated tools cannot verify.",
+      "Absence of a consent banner is not automatically non-compliant if no consent-requiring processing occurs."
+    ],
+    "checks": [
+      {
+        "check_id": "sec20_consent_scenarios",
+        "type": "consent_scenarios",
+        "config": {},
+        "recommendation": "Ensure non-essential trackers do not run without an appropriate legal basis or prior consent, and verify that rejection controls effectively stop non-essential tracking."
+      },
+      {
+        "check_id": "sec20_tracker_classification",
+        "type": "tracker_classification",
+        "config": {},
+        "recommendation": "Audit detected third-party trackers and document the Section 20 legal basis or consent gate for each."
+      }
+    ]
+  },
+  {
+    "id": "Sec21_CollectionOfPersonalData",
+    "section": "Section 21",
+    "statutory_heading": "Collection of personal data",
+    "title": "Section 21: Direct Collection of Personal Data",
+    "description": "Personal data shall be collected directly from the data subject unless a statutory exception under Section 21(2) applies.",
+    "assessment_scope": "partial_automated_needs_review",
+    "requires_human_review_cap": true,
+    "non_assessable": false,
+    "limitations": [
+      "Third-party network requests alone do not prove personal data was collected indirectly; backend collection sources and Section 21(2) exceptions require human review."
+    ],
+    "checks": [
+      {
+        "check_id": "sec21_collection_sources",
+        "type": "collection_sources",
+        "config": {
+          "groups": [
+            ["directly from you", "collect directly", "information you provide", "you provide to us"],
+            ["third parties", "third-party sources", "publicly available", "from other sources", "partners"]
+          ]
+        },
+        "recommendation": "Disclose whether personal data is collected directly from users or from third-party sources and the applicable Section 21 basis."
+      }
+    ]
+  },
+  {
+    "id": "Sec22_SpecificPurpose",
+    "section": "Section 22",
+    "statutory_heading": "Collection of data for a specific purpose",
+    "title": "Section 22: Collection for Specific, Explicit Purpose",
+    "description": "A data controller who collects personal data shall collect the data for a purpose which is specific, explicitly defined and lawful and is related to a function or activity of the person.",
+    "assessment_scope": "automated_observable",
+    "requires_human_review_cap": false,
+    "non_assessable": false,
+    "limitations": [
+      "Automated checks can identify whether specific processing purposes are stated in a privacy policy or at collection forms, not whether those purposes are lawful or genuinely limited in backend systems."
+    ],
+    "checks": [
+      {
+        "check_id": "sec22_specific_purpose_disclosures",
+        "type": "purpose_disclosures",
+        "config": {
+          "mode": "specific_purpose",
+          "groups": [
+            ["specific purpose", "purposes for which we", "why we collect", "how we use your", "we use your information to", "we collect this information to", "purpose of collecting"],
+            ["provide services", "process orders", "customer support", "account management", "security and fraud", "legal compliance", "analytics", "communications"]
+          ]
+        },
+        "recommendation": "Explicitly state each specific, defined purpose for collecting personal data in your privacy policy and near data collection forms."
+      }
+    ]
+  },
+  {
+    "id": "Sec23_AwarenessOfPurpose",
+    "section": "Section 23",
+    "statutory_heading": "Data subject to be made aware of purpose of collection",
+    "title": "Section 23: Awareness of Collection Purpose (Transparency)",
+    "description": "A data controller who collects data shall take the necessary steps to ensure that the data subject is aware of the purpose for the collection of the data.",
+    "assessment_scope": "automated_observable",
+    "requires_human_review_cap": false,
+    "non_assessable": false,
+    "limitations": [
+      "Automated checks inspect discoverable privacy policy links, policy text, and landing-page collection forms; multi-step checkout or authenticated flows are not crawled."
+    ],
+    "checks": [
+      {
+        "check_id": "sec23_policy_availability",
+        "type": "policy_availability",
+        "config": {},
+        "recommendation": "Provide a clear, accessible Privacy Policy or Privacy Notice link on the landing page."
+      },
+      {
+        "check_id": "sec23_awareness_disclosures",
+        "type": "purpose_disclosures",
+        "config": {
+          "mode": "awareness_of_purpose",
+          "groups": [
+            ["why we collect", "purpose for collection", "purpose of collecting", "how we use", "we use your personal data", "we collect your data to", "inform you"],
+            ["privacy notice", "privacy policy", "by submitting", "used to", "for the purpose of"]
+          ]
+        },
+        "recommendation": "Ensure users are informed of why their personal data is collected both via an accessible privacy notice and directly at collection forms."
+      }
+    ]
+  },
+  {
+    "id": "Sec26_QualityOfInformation",
+    "section": "Section 26",
+    "statutory_heading": "Quality of information",
+    "title": "Section 26: Quality and Accuracy of Personal Data",
+    "description": "A data controller who processes personal data shall ensure that the data is complete, accurate, up to date and not misleading having regard to the purpose for the collection or processing.",
+    "assessment_scope": "partial_automated_needs_review",
+    "requires_human_review_cap": true,
+    "non_assessable": false,
+    "limitations": [
+      "Database accuracy, validation workflows, and ongoing data hygiene cannot be verified from a public website scan."
+    ],
+    "checks": [
+      {
+        "check_id": "sec26_quality_notice",
+        "type": "notice_disclosures",
+        "config": {
+          "topic": "data_quality",
+          "require_policy": true,
+          "min_group_matches": 1,
+          "groups": [
+            ["accurate", "up to date", "up-to-date", "keep your information accurate", "complete and accurate", "update your information", "not misleading"]
+          ]
+        },
+        "recommendation": "Explain in your privacy notice how data accuracy is maintained and how users can keep their information up to date."
+      }
+    ]
+  },
+  {
+    "id": "Sec28_SecurityMeasures",
+    "section": "Section 28",
+    "statutory_heading": "Security measures",
+    "title": "Section 28: Technical and Organisational Security Measures",
+    "description": "A data controller shall take appropriate, reasonable, technical and organisational measures to prevent loss, damage, unauthorised destruction, and unlawful access to or processing of personal data.",
+    "assessment_scope": "partial_automated_needs_review",
+    "requires_human_review_cap": true,
+    "non_assessable": false,
+    "limitations": [
+      "HTTPS, security headers, and cookie flags reflect only client-facing transport indicators and never prove complete technical or organisational compliance under Section 28.",
+      "Playwright's basic response API does not expose full X.509 certificate chains."
+    ],
+    "checks": [
+      {
+        "check_id": "sec28_https_transport",
+        "type": "https_transport",
+        "config": {},
+        "recommendation": "Serve the site exclusively over HTTPS with a valid TLS configuration."
+      },
+      {
+        "check_id": "sec28_http_security_headers",
+        "type": "security_headers",
+        "config": {
+          "recommended_headers": [
+            "Strict-Transport-Security",
+            "Content-Security-Policy",
+            "X-Frame-Options",
+            "X-Content-Type-Options",
+            "Referrer-Policy"
+          ]
+        },
+        "recommendation": "Configure standard HTTP security headers including Strict-Transport-Security, Content-Security-Policy, and X-Frame-Options."
+      },
+      {
+        "check_id": "sec28_cookie_security_flags",
+        "type": "cookie_security_flags",
+        "config": {},
+        "recommendation": "Set Secure, HttpOnly (where script access is unnecessary), and appropriate SameSite attributes on cookies."
+      }
+    ]
+  },
+  {
+    "id": "Sec30_ProcessorSecurityCompliance",
+    "section": "Section 30",
+    "statutory_heading": "Data processor to comply with security measures",
+    "title": "Section 30: Data Processor Security Compliance",
+    "description": "A data controller shall ensure that a data processor who processes personal data for the data controller establishes and complies with the security measures specified in Section 28.",
+    "assessment_scope": "organizational_not_assessable",
+    "requires_human_review_cap": false,
+    "non_assessable": true,
+    "limitations": [
+      "Data processing agreements, vendor security assessments, and processor backend safeguards cannot be observed by crawling a public website."
+    ],
+    "checks": [
+      {
+        "check_id": "sec30_processor_unassessable",
+        "type": "non_assessable_context",
+        "config": { "context_kind": "third_party_vendors" },
+        "recommendation": "Maintain written processor agreements and verify that third-party vendors implement Section 28 security measures."
+      }
+    ]
+  },
+  {
+    "id": "Sec31_NotificationOfSecurityCompromises",
+    "section": "Section 31",
+    "statutory_heading": "Notification of security compromises",
+    "title": "Section 31: Notification of Security Compromises",
+    "description": "Where there are reasonable grounds to believe that personal data has been accessed or acquired by an unauthorised person, the data controller shall notify the Data Protection Commission and affected data subjects as soon as reasonably practicable.",
+    "assessment_scope": "organizational_not_assessable",
+    "requires_human_review_cap": false,
+    "non_assessable": true,
+    "limitations": [
+      "Internal breach-detection monitoring, incident-response readiness, and regulatory/data-subject notification workflows cannot be determined from a public website scan."
+    ],
+    "checks": [
+      {
+        "check_id": "sec31_breach_unassessable",
+        "type": "non_assessable_context",
+        "config": { "context_kind": "incident_response" },
+        "recommendation": "Establish documented security-compromise detection and notification procedures for the Data Protection Commission and affected individuals."
+      }
+    ]
+  },
+  {
+    "id": "Sec33_CorrectionOfPersonalData",
+    "section": "Section 33",
+    "statutory_heading": "Correction of personal data",
+    "title": "Section 33: Right to Correction or Deletion of Personal Data",
+    "description": "A data subject may request a data controller to correct or delete personal data that is inaccurate, irrelevant, excessive, out of date, incomplete, misleading, or obtained unlawfully, or destroy/delete records the controller is no longer authorised to retain.",
+    "assessment_scope": "automated_observable",
+    "requires_human_review_cap": false,
+    "non_assessable": false,
+    "limitations": [
+      "Automated inspection checks only for published correction/deletion disclosures and request channels in the privacy notice, not whether backend rectification/deletion requests are actually honoured."
+    ],
+    "checks": [
+      {
+        "check_id": "sec33_correction_deletion_notice",
+        "type": "rights_disclosures",
+        "config": {
+          "topic": "correction_and_deletion",
+          "groups": [
+            ["correct your", "rectify", "rectification", "correction of", "update your personal", "inaccurate personal data", "delete your", "erasure", "erase your", "request deletion", "destroy"]
+          ],
+          "contact_signals": ["@", "mailto:", "contact", "email", "request form", "portal", "write to us", "dpo"]
+        },
+        "recommendation": "Clearly explain in your privacy notice how data subjects can request correction or deletion of personal data and provide a contact channel."
+      }
+    ]
+  },
+  {
+    "id": "Sec35_RightOfAccess",
+    "section": "Section 35",
+    "statutory_heading": "Right of access to personal data",
+    "title": "Section 35: Right of Access to Personal Data",
+    "description": "A data subject has the right to obtain confirmation of whether personal data is processed and to request access to personal data held by a data controller.",
+    "assessment_scope": "automated_observable",
+    "requires_human_review_cap": false,
+    "non_assessable": false,
+    "limitations": [
+      "Automated inspection checks only for published data-access disclosures and request channels, not actual fulfillment of subject access requests."
+    ],
+    "checks": [
+      {
+        "check_id": "sec35_access_notice",
+        "type": "rights_disclosures",
+        "config": {
+          "topic": "right_of_access",
+          "groups": [
+            ["right of access", "right to access", "access your personal", "access to your data", "request a copy", "request access", "obtain confirmation", "subject access"]
+          ],
+          "contact_signals": ["@", "mailto:", "contact", "email", "request form", "portal", "write to us", "dpo"]
+        },
+        "recommendation": "Document how individuals can request access to their personal data and provide a clear contact email, form, or postal channel."
+      }
+    ]
+  },
+  {
+    "id": "Sec37_SpecialPersonalData",
+    "section": "Section 37",
+    "statutory_heading": "Processing of special personal data prohibited",
+    "title": "Section 37: Special Personal Data Indicators",
+    "description": "Processing of special personal data (religious/philosophical beliefs, political opinions, racial/ethnic origin, trade union membership, health, sex life, criminal/biometric data) is prohibited unless statutory exemptions or explicit consent apply.",
+    "assessment_scope": "partial_automated_needs_review",
+    "requires_human_review_cap": true,
+    "non_assessable": false,
+    "limitations": [
+      "Observable form labels or policy keywords only flag potential special-category data indicators; an automated scanner cannot determine whether a statutory exemption or valid explicit consent applies."
+    ],
+    "checks": [
+      {
+        "check_id": "sec37_special_category_indicators",
+        "type": "special_personal_data",
+        "config": {},
+        "recommendation": "If special personal data is collected, verify and document the applicable Section 37 statutory exemption or explicit consent mechanism."
+      }
+    ]
+  },
+  {
+    "id": "Sec40_DirectMarketing",
+    "section": "Section 40",
+    "statutory_heading": "Right to prevent processing of personal data for direct marketing",
+    "title": "Section 40: Direct Marketing Opt-Out Rights",
+    "description": "A data subject may by written notice require a data controller to cease, or not begin, processing personal data for the purposes of direct marketing.",
+    "assessment_scope": "automated_observable",
+    "requires_human_review_cap": false,
+    "non_assessable": false,
+    "limitations": [
+      "Automated scanning cannot determine whether a site conducts off-site direct marketing or honours opt-out requests in mailing systems."
+    ],
+    "checks": [
+      {
+        "check_id": "sec40_direct_marketing_notice",
+        "type": "direct_marketing",
+        "config": {
+          "opt_out_phrases": [
+            "direct marketing",
+            "marketing communications",
+            "promotional emails",
+            "unsubscribe",
+            "opt out of marketing",
+            "opt-out of marketing",
+            "stop receiving marketing",
+            "object to direct marketing"
+          ]
+        },
+        "recommendation": "Provide clear instructions in your privacy notice and marketing forms allowing users to opt out of direct marketing."
+      }
+    ]
+  }
+]
